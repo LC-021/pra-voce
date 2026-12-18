@@ -126,6 +126,7 @@ section{padding:56px 18px;max-width:900px;margin:0 auto}
 .ask h2{font-size:clamp(40px,9vw,64px);color:var(--wine);margin-bottom:28px}
 :root[data-theme=dark] .ask h2{color:var(--rose)}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) .ask h2{color:var(--rose)}}
+.aviso{margin:-14px 0 22px;font-size:16px;opacity:.8}
 .btns{position:relative;height:150px;max-width:420px;margin:0 auto}
 #yes{background:var(--rose);color:#fff;font-size:20px;position:absolute;left:10%;top:20px}
 #no{background:var(--soft);color:var(--ink);position:absolute;right:10%;top:20px;transition:left .25s,top .25s}
@@ -135,6 +136,7 @@ section{padding:56px 18px;max-width:900px;margin:0 auto}
 <section class="ask">
   <div id="q">
     <h2>Meu amor, aceita mais muitos meses comigo?</h2>
+    <p class="aviso">(calma, isso não é um pedido de casamento 😅)</p>
     <div class="btns" id="btns">
       <button id="yes">Sim! 💖</button>
       <button id="no">Não</button>
