@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pra você</title>
+<meta name="claude:search" content="Carta digital romântica. Abre com um envelope animado, mostra um contador ao vivo do tempo juntos, galeria de fotos do casal, oito cartinhas para tocar e uma pergunta final com botões, com música de caixinha de música. Tons vinho e rosa com corações flutuando, estilo carta de amor digital.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff0f3,#2a0a14);--ink:light-dark(#3a0d1c,#ffe4ea);--wine:#8a1538;--rose:#ff4d79;--soft:light-dark(#ffd6df,#4a1424);--card:light-dark(#fff,#3a0f1d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.script{font-family:"Dancing Script",cursive;line-height:1.05;margin:0}
+button{-webkit-tap-highlight-color:transparent;-webkit-appearance:none;appearance:none;font:inherit;cursor:pointer;border:0;border-radius:999px;min-height:48px;padding:0 26px;font-weight:800}
+button:focus-visible{outline:3px solid var(--rose);outline-offset:3px}
+section{padding:56px 18px;max-width:900px;margin:0 auto}
+.hidden{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#cover{position:fixed;inset:0;z-index:20;background:radial-gradient(circle at 50% 40%,#b3204d,#4a0718);display:grid;place-items:center;text-align:center;color:#fff;padding:24px;transition:opacity .8s}
+#cover.out{opacity:0;pointer-events:none}
+.env{width:min(300px,78vw);aspect-ratio:3/2;position:relative;margin:0 auto 28px;animation:bob 2.4s ease-in-out infinite}
+.env svg{width:100%;height:100%;display:block;filter:drop-shadow(0 18px 30px #0006)}
+#cover p{font-size:19px;margin:0 0 22px}
+#open{background:#fff;color:var(--wine);font-size:18px}
+@keyframes bob{50%{transform:translateY(-10px) rotate(-1.5deg)}}
+</style>
+<div id="cover">
+  <div>
+    <div class="env">
+      <svg viewBox="0 0 300 200" aria-hidden="true">
+        <rect x="6" y="6" width="288" height="188" rx="14" fill="#fff4f6"/>
+        <path d="M6 20 150 120 294 20" fill="none" stroke="#f3b6c4" stroke-width="5"/>
+        <path d="M6 186 120 100M294 186 180 100" stroke="#f3b6c4" stroke-width="4"/>
+        <path d="M150 92c-14-20-46-10-34 16 7 15 34 30 34 30s27-15 34-30c12-26-20-36-34-16z" fill="#e0234e"/>
+      </svg>
+    </div>
+    <p class="script" style="font-size:38px;margin-bottom:10px">Pra minha princesa 💌</p>
+    <p>Tem uma coisa especial aqui dentro…</p>
+    <button id="open">Abrir a carta</button>
+  </div>
+</div>
+
+<style>
+#som{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:15;width:52px;padding:0;background:var(--wine);color:#fff;font-size:20px;box-shadow:0 6px 18px #0004}
+</style>
+<audio id="mus" src="musica2.mp3" loop preload="auto"></audio>
+<button id="som" class="hidden" aria-label="Pausar música">♫</button>
+
+<style>
+.hero{min-height:100svh;display:grid;place-items:center;text-align:center;background:linear-gradient(180deg,var(--wine),#c2185b 60%,var(--bg));color:#fff;max-width:none;position:relative;overflow:hidden}
+.hero h1{font-size:clamp(58px,14vw,120px)}
+.hero .big{font-family:Nunito;font-weight:800;font-size:clamp(80px,26vw,200px);line-height:.9;display:block;text-shadow:0 10px 40px #0005}
+.hero p{font-size:20px;max-width:30ch;margin:18px auto 0}
+.down{margin-top:34px;opacity:.85;font-size:15px}
+</style>
+<section class="hero">
+  <div>
+    <span class="big">8</span>
+    <h1>meses com você</h1>
+    <p>18 de abril de 2026 foi o dia em que tudo começou. Hoje, 18 de dezembro, eu continuo escolhendo você.</p>
+    <div class="down">desliza pra baixo ↓</div>
+  </div>
+</section>
+
+<style>
+.count h2{font-size:clamp(40px,8vw,58px);text-align:center;color:var(--wine)}
+:root[data-theme=dark] .count h2{color:var(--rose)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .count h2{color:var(--rose)}}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:26px}
+.grid div{background:var(--card);border-radius:20px;padding:18px 6px;text-align:center;box-shadow:0 8px 24px #8a153822}
+.grid b{display:block;font-size:clamp(28px,8vw,48px);color:var(--rose);line-height:1}
+.grid span{font-size:14px}
+.note{text-align:center;margin-top:18px;font-size:16px;opacity:.8}
+</style>
+<section class="count">
+  <h2>Nosso tempo juntos</h2>
+  <div class="grid">
+    <div><b id="d">0</b><span>dias</span></div>
+    <div><b id="h">0</b><span>horas</span></div>
+    <div><b id="m">0</b><span>minutos</span></div>
+    <div><b id="s">0</b><span>segundos</span></div>
+  </div>
+  <p class="note">…e contando, a cada segundo ao seu lado.</p>
+</section>
+
+<style>
+.fotos h2{font-size:clamp(40px,8vw,58px);text-align:center}
+.fotos>p{text-align:center;margin:8px 0 20px}
+.rail{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 4px 14px;-webkit-overflow-scrolling:touch}
+.rail figure{flex:0 0 min(78vw,340px);margin:0;scroll-snap-align:center;background:var(--card);border-radius:22px;padding:10px 10px 14px;box-shadow:0 10px 26px #8a153833;transform:rotate(var(--r))}
+.rail img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:14px;display:block;background:var(--soft)}
+.rail figcaption{font-family:"Dancing Script",cursive;font-size:24px;text-align:center;margin-top:8px}
+.nav{display:flex;justify-content:center;gap:12px;margin-top:8px}
+.nav button{background:var(--wine);color:#fff;width:52px;padding:0}
+</style>
+<section class="fotos">
+  <h2>Nossos momentos</h2>
+  <p>Arrasta pro lado 📸</p>
+  <div class="rail" id="rail"></div>
+  <div class="nav"><button id="prev" aria-label="Foto anterior">‹</button><button id="next" aria-label="Próxima foto">›</button></div>
+</section>
+
+<style>
+.cards h2{font-size:clamp(40px,8vw,58px);text-align:center}
+.cards>p{text-align:center;margin:8px 0 24px}
+.deck{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.c{background:var(--wine);color:#fff;border-radius:22px;min-height:150px;padding:18px;text-align:center;display:grid;place-items:center;font-size:16px;transition:transform .4s,background .4s}
+.c .n{font-family:"Dancing Script";font-size:40px}
+.c.on{background:var(--card);color:var(--ink);transform:rotate(-1deg);box-shadow:0 10px 26px #8a153833}
+</style>
+<section class="cards">
+  <h2>8 meses, 8 cartinhas</h2>
+  <p>Toca em cada uma 💕</p>
+  <div class="deck" id="deck"></div>
+</section>
+
+<style>
+.ask{text-align:center;padding-bottom:110px}
+.ask h2{font-size:clamp(40px,9vw,64px);color:var(--wine);margin-bottom:28px}
+:root[data-theme=dark] .ask h2{color:var(--rose)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .ask h2{color:var(--rose)}}
+.btns{position:relative;height:150px;max-width:420px;margin:0 auto}
+#yes{background:var(--rose);color:#fff;font-size:20px;position:absolute;left:10%;top:20px}
+#no{background:var(--soft);color:var(--ink);position:absolute;right:10%;top:20px;transition:left .25s,top .25s}
+#final{font-size:clamp(30px,7vw,46px)}
+#final p{font-family:Nunito;font-size:18px;margin:14px auto 0;max-width:34ch}
+</style>
+<section class="ask">
+  <div id="q">
+    <h2>Meu amor, aceita mais muitos meses comigo?</h2>
+    <div class="btns" id="btns">
+      <button id="yes">Sim! 💖</button>
+      <button id="no">Não</button>
+    </div>
+  </div>
+  <div id="final" class="script hidden">
+    Eu sabia! Te amo, minha princesa 💘
+    <p>Feliz 8 meses. Que venham muitos outros 18 juntos.<br>— Lucas</p>
+  </div>
+</section>
+
+<style>
+.heart{position:fixed;bottom:-40px;z-index:30;pointer-events:none;animation:up linear forwards}
+@keyframes up{to{transform:translateY(-115vh) rotate(25deg);opacity:0}}
+</style>
+
+<script>
+{
+const start=new Date(2026,3,18,0,0,0);
+const $=id=>document.getElementById(id);
+const fotos=[
+ ["01","12 de junho 🌻"],["03","18 de julho"],["04","19 de julho"],
+ ["05","19 de julho"],["06","19 de julho"],["07","27 de julho, em aquarela"],["09","6 de dezembro"]
+];
+$('rail').innerHTML=fotos.map(([f,c],i)=>`<figure style="--r:${i%2?1.2:-1.2}deg"><img src="img/${f}.jpg" alt="Nós dois, ${c}" loading="lazy"><figcaption>${c}</figcaption></figure>`).join('');
+const step=d=>{const r=$('rail');r.scrollBy({left:d*r.firstElementChild.offsetWidth+d*14,behavior:'smooth'})};
+$('prev').addEventListener('click',()=>step(-1));$('next').addEventListener('click',()=>step(1));
+addEventListener('keydown',e=>{if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});
+const msgs=[
+ "Abril: o mês em que você entrou na minha vida e mudou tudo.",
+ "Seu sorriso deixa qualquer dia difícil mais leve.",
+ "Gosto de quem eu sou quando tô com você.",
+ "Cada conversa nossa vira meu momento favorito do dia.",
+ "Você é minha paz no meio da correria.",
+ "Obrigado por me apoiar em cada passo, sempre.",
+ "Com você até os planos mais simples ficam especiais.",
+ "8 meses e eu continuo apaixonado como no primeiro dia."
+];
+$('deck').innerHTML=msgs.map((t,i)=>`<button class="c" data-i="${i}"><span class="n">${i+1}º mês</span></button>`).join('');
+$('deck').addEventListener('click',e=>{
+  const c=e.target.closest('.c');if(!c||c.classList.contains('on'))return;
+  c.classList.add('on');c.textContent=msgs[c.dataset.i];hearts(4);
+});
+function tick(){
+  let x=Math.max(0,Math.floor((Date.now()-start)/1000));
+  $('d').textContent=Math.floor(x/86400);
+  $('h').textContent=Math.floor(x%86400/3600);
+  $('m').textContent=Math.floor(x%3600/60);
+  $('s').textContent=x%60;
+}
+tick();setInterval(tick,1000);
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function hearts(n){
+  if(reduce)return;
+  for(let i=0;i<n;i++){
+    const h=document.createElement('div');
+    h.className='heart';
+    h.textContent=['💖','💕','❤️','💗'][i%4];
+    h.style.left=Math.random()*95+'vw';
+    h.style.fontSize=(18+Math.random()*26)+'px';
+    h.style.animationDuration=(3+Math.random()*3)+'s';
+    h.style.animationDelay=(Math.random()*.8)+'s';
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),7000);
+  }
+}
+const mus=$('mus'),som=$('som');
+const tocar=()=>{try{mus.volume=.8;const p=mus.play();if(p)p.catch(()=>{})}catch(e){}};
+som.addEventListener('click',()=>{if(mus.paused){tocar();som.textContent='♫';som.ariaLabel='Pausar música'}else{mus.pause();som.textContent='🔇';som.ariaLabel='Tocar música'}});
+$('open').addEventListener('click',()=>{tocar();som.classList.remove('hidden');$('cover').classList.add('out');hearts(24);setTimeout(()=>$('cover').classList.add('hidden'),900)});
+const no=$('no'),box=$('btns');
+function flee(e){
+  e.preventDefault();
+  const w=box.clientWidth-no.offsetWidth,hh=box.clientHeight-no.offsetHeight;
+  no.style.right='auto';
+  no.style.left=Math.random()*w+'px';
+  no.style.top=Math.random()*hh+'px';
+}
+no.addEventListener('pointerenter',flee);
+no.addEventListener('pointerdown',flee);
+no.addEventListener('click',flee);
+$('yes').addEventListener('click',()=>{$('q').classList.add('hidden');$('final').classList.remove('hidden');hearts(40)});
+}
+</script>
+</body>
+</html>
